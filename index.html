@@ -1045,15 +1045,17 @@
   }
 
   @media (max-width: 768px) {
-    .redes-table {
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .redes-table th, .redes-table td {
-      white-space: normal;
-      min-width: 140px;
-    }
+    /* celular: cada red como tarjeta, sin deslizar de costado */
+    .redes-table, .redes-table tbody, .redes-table tr, .redes-table td { display: block; width: 100%; }
+    .redes-table { background: none; border: none; border-radius: 0; overflow: visible; }
+    .redes-table thead { display: none; }
+    .redes-table tr { background: rgba(255, 255, 255, 0.4); border: 1px solid var(--ink-line); border-radius: 12px; margin-bottom: 12px; padding: 6px 0; }
+    .redes-table td { border-bottom: none; padding: 6px 16px; }
+    .redes-table td:nth-child(n+2)::before { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 2px; }
+    .redes-table td:nth-child(2)::before { content: "Público ideal"; }
+    .redes-table td:nth-child(3)::before { content: "Formatos"; }
+    .redes-table td:nth-child(4)::before { content: "Frecuencia"; }
+    .redes-mobile-note { display: none; }
   }
 
   /* === CALENDARIO === */
